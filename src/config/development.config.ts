@@ -1,12 +1,23 @@
-import { commonConfig } from './common.config';
+import { commonConfig } from "./common.config";
+import { AppConfig } from "@/config/interface";
 
 export const developmentConfig = {
   ...commonConfig,
-  env: 'development' as const,
+  env: "development",
   debug: true,
-  allowOrigins: process.env.ALLOWED_ORIGINS?.split(',') || [],
-  credentials: false,
-  // database: {
-  //   ...commonConfig.database,
-  // },
-};
+  allowOrigins: ["*"],
+  credentials: true,
+  database: {
+    type: "mysql",
+    host: process.env.DATABASE_HOST || "localhost",
+    port: parseInt(process.env.DATABASE_PORT || "3306", 10),
+    database: process.env.DATABASE_NAME || "app",
+    username: process.env.DATABASE_USERNAME || "root",
+    password: process.env.DATABASE_PASSWORD || "",
+    synchronize: false,
+    migrationsRun: false,
+    migrations: ["src/database/migrations/*.js"],
+    entities: ["src/database/entities/*.ts"],
+    logging: true,
+  },
+} satisfies AppConfig;

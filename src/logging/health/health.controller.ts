@@ -1,12 +1,12 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get } from "@nestjs/common";
 import {
   HealthCheck,
   HealthCheckService,
   MemoryHealthIndicator,
   DiskHealthIndicator,
-} from '@nestjs/terminus';
+} from "@nestjs/terminus";
 
-@Controller('health')
+@Controller("health")
 export class HealthController {
   constructor(
     private health: HealthCheckService,
@@ -18,21 +18,21 @@ export class HealthController {
   @HealthCheck()
   check() {
     return this.health.check([
-      () => this.memory.checkHeap('memory_heap', 200 * 1024 * 1024),
-      () => this.memory.checkRSS('memory_rss', 300 * 1024 * 1024),
+      () => this.memory.checkHeap("memory_heap", 200 * 1024 * 1024),
+      () => this.memory.checkRSS("memory_rss", 300 * 1024 * 1024),
     ]);
   }
 
-  @Get('ready')
+  @Get("ready")
   @HealthCheck()
   readiness() {
     return this.health.check([
       () =>
-        this.disk.checkStorage('disk', {
-          path: '/',
+        this.disk.checkStorage("disk", {
+          path: "/",
           thresholdPercent: 0.9,
         }),
-      () => this.memory.checkHeap('memory_heap', 200 * 1024 * 1024),
+      () => this.memory.checkHeap("memory_heap", 200 * 1024 * 1024),
     ]);
   }
 }

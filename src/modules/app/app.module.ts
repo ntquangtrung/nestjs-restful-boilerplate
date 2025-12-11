@@ -1,17 +1,16 @@
-import { Module } from '@nestjs/common';
-import { ConfigModule } from '@/config/config.module';
-import { LoggerModule } from '@/modules/logger/logger.module';
-import { HealthModule } from '@/modules/health/health.module';
-import { MetricsModule } from '@/modules/metrics/metrics.module';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { config } from '@/config';
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@/config/config.module";
+import { LoggerModule } from "@/logging/logger/logger.module";
+import { HealthModule } from "@/logging/health/health.module";
+import { MetricsModule } from "@/logging/metrics/metrics.module";
+import { config } from "@/config";
+import { DatabaseModule } from "@/database/database.module";
 
-const prodModules = config.env === 'production' ? [LoggerModule, HealthModule, MetricsModule] : [];
+const prodModules = config.env === "production" ? [LoggerModule, HealthModule, MetricsModule] : [];
 
 @Module({
-  imports: [ConfigModule, ...prodModules],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [ConfigModule, DatabaseModule, ...prodModules],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}

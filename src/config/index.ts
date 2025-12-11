@@ -1,5 +1,6 @@
-import { developmentConfig } from './development.config';
-import { productionConfig } from './production.config';
+import { developmentConfig } from "./development.config";
+import type { AppConfig } from "@/config/interface";
+import { productionConfig } from "./production.config";
 
 const configs = {
   development: developmentConfig,
@@ -8,8 +9,6 @@ const configs = {
 
 type Environment = keyof typeof configs;
 
-const env = (process.env.NODE_ENV as Environment) || 'development';
+const env = (process.env.NODE_ENV as Environment) || "development";
 
-export const config = configs[env] || configs.development;
-
-export type AppConfig = typeof config;
+export const config: AppConfig = configs[env] || configs.development;
