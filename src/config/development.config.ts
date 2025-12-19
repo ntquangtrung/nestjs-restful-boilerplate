@@ -17,7 +17,6 @@ export const developmentConfig = {
     synchronize: false,
     migrationsRun: false,
     migrations: ["src/database/migrations/*.js"],
-    entities: ["src/database/entities/*.ts"],
     logging: true,
   },
 } satisfies AppConfig;

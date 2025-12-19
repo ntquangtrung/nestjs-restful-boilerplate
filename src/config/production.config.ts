@@ -15,9 +15,8 @@ export const productionConfig = {
     username: process.env.DATABASE_USERNAME || "root",
     password: process.env.DATABASE_PASSWORD || "",
     synchronize: false,
-    migrationsRun: true,
+    migrationsRun: false,
     migrations: ["dist/database/migrations/*.js"],
-    entities: ["dist/database/entities/*.js"],
     logging: true,
   },
 } satisfies AppConfig;

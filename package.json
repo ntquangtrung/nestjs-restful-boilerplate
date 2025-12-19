@@ -22,10 +22,15 @@
     "docker:prod": "docker compose -f docker-compose.prod.yml -f docker-compose.monitoring.yml up -d --build",
     "docker:prod:down": "docker compose -f docker-compose.prod.yml -f docker-compose.monitoring.yml down",
     "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js -d src/database/data-source.ts",
-    "migration:generate": "yarn typeorm migration:generate src/database/migrations/Migration -o",
+    "typeorm:prod": "node ./node_modules/typeorm/cli.js -d dist/database/data-source.js",
+    "migration:generate": "yarn typeorm migration:generate src/database/migrations/Migration -o --esm",
+    "migration:generate:docker": "docker compose exec nestjs-app yarn migration:generate",
     "migration:run": "yarn typeorm migration:run",
+    "migration:run:prod": "yarn typeorm:prod migration:run",
     "migration:revert": "yarn typeorm migration:revert",
-    "migration:show": "yarn typeorm migration:show"
+    "migration:revert:prod": "yarn typeorm:prod migration:revert",
+    "migration:show": "yarn typeorm migration:show",
+    "migration:show:prod": "yarn typeorm:prod migration:show"
   },
   "dependencies": {
     "@fastify/compress": "^8.3.0",
