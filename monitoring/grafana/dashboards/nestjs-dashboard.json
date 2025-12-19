@@ -344,7 +344,7 @@
       },
       "targets": [
         {
-          "expr": "{container=\"nestjs-app-prod\"}",
+          "expr": "{container=\"nestjs-app-container\"}",
           "refId": "A"
         }
       ],
@@ -367,7 +367,7 @@
       },
       "targets": [
         {
-          "expr": "{container=\"nginx-prod\"}",
+          "expr": "{container=\"nginx-container\"}",
           "refId": "A"
         }
       ],

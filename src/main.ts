@@ -5,9 +5,19 @@ import { config } from "@/config";
 import helmet from "@fastify/helmet";
 import compress from "@fastify/compress";
 import rateLimit from "@fastify/rate-limit";
+import { VersioningType } from "@nestjs/common";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
+
+  app.setGlobalPrefix("api", {
+    exclude: ["health", "health/ready", "metrics"],
+  });
+
+  app.enableVersioning({
+    type: VersioningType.URI,
+    defaultVersion: "1",
+  });
 
   // Production-only middleware
   if (config.env === "production") {

@@ -16,7 +16,7 @@ scrape_configs:
     relabel_configs:
       # Only scrape containers with specific names
       - source_labels: ['__meta_docker_container_name']
-        regex: '/(nestjs-app-prod|nginx-prod|prometheus|grafana|loki|promtail)'
+        regex: '/(nestjs-app-container|nginx-container|prometheus|grafana|loki|promtail)'
         action: keep
       # Extract container name
       - source_labels: ['__meta_docker_container_name']
