@@ -1,14 +1,17 @@
-import { NestFactory } from "@nestjs/core";
+import { NestFactory, Reflector } from "@nestjs/core";
 import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify";
 import { AppModule } from "@/modules/app/app.module";
 import { config } from "@/config";
 import helmet from "@fastify/helmet";
 import compress from "@fastify/compress";
 import rateLimit from "@fastify/rate-limit";
-import { VersioningType } from "@nestjs/common";
+import { ClassSerializerInterceptor, ValidationPipe, VersioningType } from "@nestjs/common";
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
+  const app = await NestFactory.create<NestFastifyApplication>(
+    AppModule,
+    new FastifyAdapter({ logger: config.debug ? true : false }),
+  );
 
   app.setGlobalPrefix("api", {
     exclude: ["health", "health/ready", "metrics"],
@@ -18,6 +21,20 @@ async function bootstrap() {
     type: VersioningType.URI,
     defaultVersion: "1",
   });
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true, // enable class-transformer
+      whitelist: true, // strip unknown fields
+      forbidNonWhitelisted: true, // reject extra fields
+    }),
+  );
+
+  app.useGlobalInterceptors(
+    new ClassSerializerInterceptor(app.get(Reflector), {
+      excludeExtraneousValues: true,
+    }),
+  );
 
   // Production-only middleware
   if (config.env === "production") {
@@ -46,6 +63,7 @@ async function bootstrap() {
 
   await app.listen(config.app.port ?? 3000, "0.0.0.0");
 }
+
 bootstrap().catch((error) => {
   console.error("Error starting application:", error);
   process.exit(1);

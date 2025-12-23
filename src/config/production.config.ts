@@ -8,6 +8,7 @@ export const productionConfig = {
   allowOrigins: process.env.ALLOWED_ORIGINS?.split(",") || [],
   credentials: true,
   database: {
+    ...commonConfig.databases,
     type: "mysql",
     host: process.env.DATABASE_HOST || "localhost",
     port: parseInt(process.env.DATABASE_PORT || "3306", 10),
@@ -17,6 +18,7 @@ export const productionConfig = {
     synchronize: false,
     migrationsRun: false,
     migrations: ["dist/database/migrations/*.js"],
-    logging: true,
+    logging: ["error", "warn", "query"],
+    maxQueryExecutionTime: 1000, // logs queries taking > 1 second
   },
 } satisfies AppConfig;

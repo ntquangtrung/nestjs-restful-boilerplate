@@ -8,6 +8,7 @@ export const developmentConfig = {
   allowOrigins: ["*"],
   credentials: true,
   database: {
+    ...commonConfig.databases,
     type: "mysql",
     host: process.env.DATABASE_HOST || "localhost",
     port: parseInt(process.env.DATABASE_PORT || "3306", 10),
@@ -17,6 +18,7 @@ export const developmentConfig = {
     synchronize: false,
     migrationsRun: false,
     migrations: ["src/database/migrations/*.js"],
-    logging: true,
+    logging: ["error", "warn"], // Add "query" to log all queries
+    entities: ["src/**/*.entity.ts"],
   },
 } satisfies AppConfig;

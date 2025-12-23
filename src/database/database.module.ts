@@ -9,7 +9,11 @@ import { TypeOrmModule } from "@nestjs/typeorm";
       inject: [ConfigService],
       useFactory: (configService: ConfigService<AppConfig>) => {
         const dbConfig = configService.get("database", { infer: true });
-        return { ...dbConfig, autoLoadEntities: true };
+        return {
+          ...dbConfig,
+          entities: [], // Add empty entities array so it wont throw error when run
+          autoLoadEntities: true,
+        };
       },
     }),
   ],
