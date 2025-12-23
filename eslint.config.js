@@ -5,6 +5,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import { defineConfig } from "eslint/config";
 import unusedImports from "eslint-plugin-unused-imports";
+import importPlugin from "eslint-plugin-import";
 
 export default defineConfig([
   {
@@ -18,6 +19,7 @@ export default defineConfig([
     ],
     plugins: {
       "unused-imports": unusedImports,
+      import: importPlugin,
     },
     languageOptions: {
       globals: {
@@ -46,6 +48,35 @@ export default defineConfig([
           varsIgnorePattern: "^_",
           args: "after-used",
           argsIgnorePattern: "^_",
+        },
+      ],
+
+      // Import sorting and grouping
+      "import/order": [
+        "error",
+        {
+          groups: [
+            "builtin", // Node.js built-in modules (fs, path, etc.)
+            "external", // npm packages
+            "internal", // internal aliases (@/)
+            ["parent", "sibling"], // relative imports
+            "index", // index imports
+            "object", // object imports
+            "type", // type imports
+          ],
+          pathGroups: [
+            {
+              pattern: "@/**",
+              group: "internal",
+              position: "before",
+            },
+          ],
+          pathGroupsExcludedImportTypes: ["builtin"],
+          "newlines-between": "always",
+          alphabetize: {
+            order: "asc",
+            caseInsensitive: true,
+          },
         },
       ],
 

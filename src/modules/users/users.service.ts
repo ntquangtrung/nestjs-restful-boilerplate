@@ -1,9 +1,10 @@
 import { Injectable } from "@nestjs/common";
+import { InjectRepository } from "@nestjs/typeorm";
+import * as bcrypt from "bcrypt";
+import { Repository } from "typeorm";
+
 import { CreateUserDto } from "@/modules/users/dto/create-user.dto";
 import { Users } from "@/modules/users/entities/user.entity";
-import { InjectRepository } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
-import * as bcrypt from "bcrypt";
 
 @Injectable()
 export class UsersService {

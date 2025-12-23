@@ -1,5 +1,6 @@
-import { commonConfig } from "./common.config";
 import { AppConfig } from "@/config/interface";
+
+import { commonConfig } from "./common.config";
 
 export const developmentConfig = {
   ...commonConfig,

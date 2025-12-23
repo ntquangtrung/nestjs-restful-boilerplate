@@ -1,3 +1,4 @@
+import { Transform } from "class-transformer";
 import {
   IsEmail,
   IsNotEmpty,
@@ -7,7 +8,6 @@ import {
   MaxLength,
   MinLength,
 } from "class-validator";
-import { Transform } from "class-transformer";
 
 export class CreateUserDto {
   @Transform(({ value }: { value: string }) => value.trim())

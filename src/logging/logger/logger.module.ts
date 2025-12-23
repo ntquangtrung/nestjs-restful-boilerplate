@@ -1,6 +1,8 @@
 import { Module } from "@nestjs/common";
 import { LoggerModule as PinoLoggerModule } from "nestjs-pino";
+
 import { config } from "@/config";
+
 import type { FastifyRequest, FastifyReply } from "fastify";
 
 const IGNORED_PATHS = ["/health", "/health/ready", "/metrics"];

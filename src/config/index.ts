@@ -1,5 +1,6 @@
-import { developmentConfig } from "./development.config";
 import type { AppConfig } from "@/config/interface";
+
+import { developmentConfig } from "./development.config";
 import { productionConfig } from "./production.config";
 
 const configs = {

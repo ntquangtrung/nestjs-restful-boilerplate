@@ -1,11 +1,12 @@
-import { NestFactory, Reflector } from "@nestjs/core";
-import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify";
-import { AppModule } from "@/modules/app/app.module";
-import { config } from "@/config";
-import helmet from "@fastify/helmet";
 import compress from "@fastify/compress";
+import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import { ClassSerializerInterceptor, ValidationPipe, VersioningType } from "@nestjs/common";
+import { NestFactory, Reflector } from "@nestjs/core";
+import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify";
+
+import { config } from "@/config";
+import { AppModule } from "@/modules/app/app.module";
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(

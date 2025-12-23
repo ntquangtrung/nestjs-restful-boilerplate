@@ -1,5 +1,6 @@
-import { BaseEntity } from "@/database/abstract/baseEntity";
 import { Entity, Column } from "typeorm";
+
+import { BaseEntity } from "@/database/abstract/baseEntity";
 
 @Entity()
 export class Users extends BaseEntity {
