@@ -6,6 +6,7 @@ import { DatabaseModule } from "@/database/database.module";
 import { HealthModule } from "@/logging/health/health.module";
 import { LoggerModule } from "@/logging/logger/logger.module";
 import { MetricsModule } from "@/logging/metrics/metrics.module";
+import { AuthModule } from "@/modules/auth/auth.module";
 import { UsersModule } from "@/modules/users/users.module";
 
 const modules = (() => {
@@ -15,7 +16,7 @@ const modules = (() => {
   return [];
 })();
 
-const appModules = [UsersModule];
+const appModules = [UsersModule, AuthModule];
 
 @Module({
   imports: [ConfigModule, DatabaseModule, ...modules, ...appModules],

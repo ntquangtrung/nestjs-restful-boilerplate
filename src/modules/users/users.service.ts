@@ -28,4 +28,10 @@ export class UsersService {
 
     return this.usersRepository.save(user);
   }
+
+  findOneByUserName(userName: string) {
+    return this.usersRepository.findOneBy({
+      userName: userName,
+    });
+  }
 }
