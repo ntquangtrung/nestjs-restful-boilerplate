@@ -25,4 +25,10 @@ export class UserResponseDto {
 
   @Exclude()
   updatedAt: Date;
+
+  @Exclude()
+  isSuperAdmin: boolean;
+
+  @Expose()
+  role: number;
 }

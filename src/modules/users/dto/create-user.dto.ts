@@ -2,6 +2,7 @@ import { Transform } from "class-transformer";
 import {
   IsEmail,
   IsNotEmpty,
+  IsNumber,
   IsString,
   IsStrongPassword,
   Matches,
@@ -46,4 +47,8 @@ export class CreateUserDto {
     minSymbols: 1,
   })
   password: string;
+
+  @IsNotEmpty()
+  @IsNumber()
+  role: number;
 }
