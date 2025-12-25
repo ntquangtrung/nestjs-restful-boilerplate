@@ -2,7 +2,6 @@ import { Controller, Post, Body, Get, HttpException, HttpStatus, Query } from "@
 import { plainToInstance } from "class-transformer";
 
 import { UserResponseDto } from "@/modules/users/dto/user-response.dto";
-import { Users } from "@/modules/users/entities/user.entity";
 
 import { CreateUserDto } from "./dto/create-user.dto";
 import { UsersService } from "./users.service";
@@ -12,13 +11,13 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Post()
-  async create(@Body() createUserDto: CreateUserDto): Promise<Users> {
+  async create(@Body() createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const user = await this.usersService.create(createUserDto);
     return plainToInstance(UserResponseDto, user);
   }
 
   @Get()
-  async findOne(@Query("userName") userName: string): Promise<Users | null> {
+  async findOne(@Query("userName") userName: string): Promise<UserResponseDto> {
     const user = await this.usersService.findOneByUserName(userName);
 
     if (!user) {

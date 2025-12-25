@@ -5,6 +5,7 @@ import rateLimit from "@fastify/rate-limit";
 import { ClassSerializerInterceptor, ValidationPipe, VersioningType } from "@nestjs/common";
 import { NestFactory, Reflector } from "@nestjs/core";
 import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 
 import { config } from "@/config";
 import { AppModule } from "@/modules/app/app.module";
@@ -23,6 +24,16 @@ async function bootstrap() {
     type: VersioningType.URI,
     defaultVersion: "1",
   });
+
+  // Swagger setup
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle("API Documentation")
+    .setDescription("API documentation for the application")
+    .setVersion("1.0")
+    .addBearerAuth()
+    .build();
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup("docs", app, document);
 
   await app.register(fastifyCookie, {
     secret: config.cookie_secret, // for cookies signature
@@ -61,7 +72,7 @@ async function bootstrap() {
     });
   }
 
-  // CORS (both environments)
+  // CORS
   app.enableCors({
     origin: config.allowOrigins,
     credentials: config.credentials,
