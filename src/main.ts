@@ -1,4 +1,5 @@
 import compress from "@fastify/compress";
+import fastifyCookie from "@fastify/cookie";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import { ClassSerializerInterceptor, ValidationPipe, VersioningType } from "@nestjs/common";
@@ -21,6 +22,10 @@ async function bootstrap() {
   app.enableVersioning({
     type: VersioningType.URI,
     defaultVersion: "1",
+  });
+
+  await app.register(fastifyCookie, {
+    secret: config.cookie_secret, // for cookies signature
   });
 
   app.useGlobalPipes(

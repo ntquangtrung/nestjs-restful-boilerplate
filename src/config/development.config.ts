@@ -22,4 +22,9 @@ export const developmentConfig = {
     logging: ["error", "warn"], // Add "query" to log all queries
     entities: ["src/**/*.entity.ts"],
   },
+  jwt: {
+    secret: process.env.JWT_SECRET || "default_dev_secret",
+    expirationTime: parseInt(process.env.JWT_ACCESS_TOKEN_EXPIRATION_TIME || "36000", 10),
+  },
+  cookie_secret: process.env.COOKIE_SECRET || "default_dev_cookie_secret",
 } satisfies AppConfig;

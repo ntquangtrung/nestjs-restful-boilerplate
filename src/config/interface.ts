@@ -7,4 +7,9 @@ export interface AppConfig {
   allowOrigins: string[];
   credentials: boolean;
   database: DataSourceOptions;
+  jwt: {
+    secret: string;
+    expirationTime: number;
+  };
+  cookie_secret: string;
 }

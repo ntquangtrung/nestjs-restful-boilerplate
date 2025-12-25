@@ -8,7 +8,7 @@ import type { AppConfig } from "@/config/interface";
   imports: [
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (configService: ConfigService<AppConfig>) => {
+      useFactory: (configService: ConfigService<AppConfig, true>) => {
         const dbConfig = configService.get("database", { infer: true });
         return {
           ...dbConfig,
